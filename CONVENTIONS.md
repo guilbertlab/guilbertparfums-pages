@@ -35,20 +35,25 @@ cible France entière, conversion = audit olfactif offert.
 
 ## Conversion
 - Le formulaire complet (nom, email, téléphone, secteur ; pas de champ message) est
-  dans le **Hero**. Le conteneur du formulaire porte `id="form"`. Form unique, pas
+  dans le **Hero**. Le conteneur du formulaire porte `id="contact"`. Form unique, pas
   de doublon Netlify.
 - **CTA unique** sur toute la landing : libellé exact « Créer et diffuser mon parfum »
   (call to value). Casse stricte : première lettre majuscule, reste minuscule, jamais
-  `uppercase` / `text-transform`. Tous les CTA pointent vers `#form` (scroll vers le
+  `uppercase` / `text-transform`. Tous les CTA pointent vers `#contact` (scroll vers le
   formulaire du hero), sauf le bouton de soumission du formulaire lui-même.
 - **Exception Header** : le Header utilise le libellé court « Devis gratuit »
-  (`#form`) + un bouton icône-téléphone seul. Pas d'autre CTA dans le Header.
+  (`#contact`) + un bouton icône-téléphone seul. Pas d'autre CTA dans le Header.
 - **Hero** : H1 unique de la page, doit contenir le mot-clé Ads « diffuseur de
   parfum » (Quality Score Google Ads). Les autres sections sont en `<h2>`.
 - Soumission réussie → redirection vers `/merci` (page de confirmation, support du
   tag de conversion Google Ads). Le form a `action="/merci"` (fallback sans JS) et
   le handler AJAX fait `window.location.assign("/merci")`. Erreur → message inline,
   pas de redirection.
+- **Exception Showroom** (`Showroom.astro`, ancre `#showroom`) : CTA « Venez nous
+  rencontrer » en `mailto:contact@guilbertparfums.com` (objet + corps préremplis) pour
+  1 heure de découverte olfactive offerte au showroom (34 avenue des Champs-Élysées,
+  75008 Paris). Rendez-vous demandé par email, confirmé par Guilbert en retour par email.
+  Toujours rappeler que l'audit se fait aussi à distance.
 - Conversion tertiaire : simulateur Hestia → `https://hestia.guilbertparfums.com/`,
   libellé distinct « Essayer le simulateur » (ne pas réutiliser le CTA principal).
 

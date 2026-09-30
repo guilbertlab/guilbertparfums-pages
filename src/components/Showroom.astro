@@ -1,0 +1,190 @@
+---
+import { Image } from "astro:assets";
+import showroomImage from "../assets/showroom-paris-diffuseur-parfum.jpg";
+
+// Prise de rendez-vous par email : le visiteur propose ses créneaux,
+// nous confirmons le rendez-vous en retour par email.
+const subject = "Rendez-vous showroom · 1 heure de découverte olfactive offerte";
+const body = [
+  "Bonjour,",
+  "",
+  "Je souhaite réserver 1 heure de découverte olfactive offerte à votre showroom du 34 avenue des Champs-Élysées.",
+  "",
+  "Mes disponibilités (2 ou 3 créneaux) :",
+  "Nom :",
+  "Société et secteur :",
+  "Téléphone :",
+  "",
+  "Merci de me confirmer le rendez-vous par email.",
+  "",
+  "Cordialement",
+].join("\r\n");
+const mailto = `mailto:contact@guilbertparfums.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+const steps: { title: string; desc: string }[] = [
+  { title: "Vous nous écrivez", desc: "Proposez-nous vos créneaux par email." },
+  { title: "Nous confirmons", desc: "Nous validons le rendez-vous par retour d'email." },
+  { title: "Vous venez sentir", desc: "1 heure au showroom, offerte et sans engagement." },
+];
+---
+
+<section
+  id="showroom"
+  data-showroom
+  aria-labelledby="showroom-title"
+  class="relative scroll-mt-24 bg-white md:scroll-mt-28"
+>
+  <!-- Pas de padding haut : la section suit « Guilbert Parfums en chiffres », aussi sur fond blanc. -->
+  <div class="mx-auto max-w-[1480px] px-6 pb-24 md:px-10 md:pb-28 lg:pb-32">
+    <div
+      class="grid grid-cols-1 items-center gap-y-10 md:grid-cols-2 md:gap-x-12 lg:gap-x-20"
+    >
+      <div>
+        <span
+          data-showroom-reveal
+          style="opacity:0;transform:translateY(14px);will-change:opacity,transform;"
+          class="block text-[11px] uppercase tracking-[0.22em] text-[var(--color-graphite)]"
+        >
+          Showroom · Paris 8e
+        </span>
+
+        <h2
+          id="showroom-title"
+          class="mt-6 font-display font-light leading-[1.1] tracking-[-0.015em] text-[clamp(1.875rem,3.8vw,3rem)] text-[var(--color-ink)]"
+        >
+          <span
+            data-showroom-line
+            style="opacity:0;transform:translateY(22px);will-change:opacity,transform;"
+            class="block"
+          >
+            1 heure de découverte olfactive offerte.
+          </span>
+        </h2>
+
+        <p
+          data-showroom-reveal
+          style="opacity:0;transform:translateY(16px);will-change:opacity,transform;"
+          class="mt-8 max-w-[52ch] text-[1.0625rem] font-light leading-[1.6] text-[var(--color-ink-soft)]"
+        >
+          Dans notre showroom des <span class="whitespace-nowrap">Champs-Élysées</span>, vous sentez nos fragrances
+          et voyez nos diffuseurs fonctionner en conditions réelles, avec notre
+          équipe. Vous n'êtes pas à Paris ? L'audit olfactif se fait aussi à
+          distance, partout en France.
+        </p>
+
+        <ol class="mt-10 grid grid-cols-1 gap-y-6 sm:grid-cols-3 sm:gap-x-8">
+          {steps.map((step, i) => (
+            <li
+              data-showroom-reveal
+              style="opacity:0;transform:translateY(16px);will-change:opacity,transform;"
+              class="border-t border-[var(--color-border)] pt-5"
+            >
+              <span class="block text-[11px] tracking-[0.14em] text-[var(--color-stone)]">
+                0{i + 1}
+              </span>
+              <span class="mt-2 block text-[15px] font-medium text-[var(--color-ink)]">
+                {step.title}
+              </span>
+              <span class="mt-1 block text-[14px] font-light leading-[1.5] text-[var(--color-graphite)]">
+                {step.desc}
+              </span>
+            </li>
+          ))}
+        </ol>
+
+        <div
+          data-showroom-reveal
+          style="opacity:0;transform:translateY(16px);will-change:opacity,transform;"
+          class="mt-12 flex flex-col items-start gap-4"
+        >
+          <a
+            href={mailto}
+            data-cta="showroom-rdv"
+            class="group inline-flex items-center gap-3 bg-[var(--color-ink)] px-7 py-4 text-[12px] font-medium tracking-[0.01em] text-white transition-colors duration-300 hover:bg-black"
+          >
+            <span>Venez nous rencontrer</span>
+            <svg
+              width="16"
+              height="10"
+              viewBox="0 0 16 10"
+              fill="none"
+              class="transition-transform duration-300 group-hover:translate-x-1"
+              aria-hidden="true"
+            >
+              <path
+                d="M0 5h14m0 0L10 1m4 4l-4 4"
+                stroke="currentColor"
+                stroke-width="1.4"></path>
+            </svg>
+          </a>
+          <p class="text-[13px] font-light leading-[1.5] text-[var(--color-graphite)]">
+            34 avenue des Champs-Élysées, 75008 Paris<br />
+            Rendez-vous par email · contact@guilbertparfums.com
+          </p>
+        </div>
+      </div>
+
+      <div
+        data-showroom-visual
+        style="opacity:0;will-change:opacity;"
+        class="order-first overflow-hidden md:order-none"
+      >
+        <Image
+          src={showroomImage}
+          alt="Salon d'accueil du showroom Guilbert Parfums à Paris, avec un diffuseur de parfum"
+          widths={[480, 768, 1086]}
+          sizes="(max-width: 768px) 100vw, 50vw"
+          loading="lazy"
+          decoding="async"
+          class="h-[340px] w-full object-cover md:h-[560px] lg:h-[680px]"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+  gsap.registerPlugin(ScrollTrigger);
+
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  if (reduceMotion) {
+    document
+      .querySelectorAll<HTMLElement>(
+        "[data-showroom-visual], [data-showroom-line], [data-showroom-reveal]"
+      )
+      .forEach((el) => {
+        el.style.opacity = "1";
+        el.style.transform = "none";
+      });
+  } else {
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: "[data-showroom]",
+        start: "top 78%",
+        once: true,
+      },
+      defaults: { ease: "power3.out" },
+    });
+
+    tl.to(
+      "[data-showroom-visual]",
+      { opacity: 1, duration: 1.0, ease: "power2.out" },
+      0
+    )
+      .to(
+        "[data-showroom-line]",
+        { opacity: 1, y: 0, duration: 0.9, stagger: 0.16, ease: "expo.out" },
+        0.15
+      )
+      .to(
+        "[data-showroom-reveal]",
+        { opacity: 1, y: 0, duration: 0.8, stagger: 0.08 },
+        0.4
+      );
+  }
+</script>
