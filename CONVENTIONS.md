@@ -44,8 +44,9 @@ cible France entière, conversion = audit olfactif offert.
   `#contact`, visible partout) + « Je crée mon parfum » (contour, vers Hestia, nouvel
   onglet, desktop uniquement) ; à droite icônes mail et téléphone.
 - **Secteurs** (`Industries.astro`) : carrousel placé juste sous le Hero.
-- **Hero** : H1 unique « L'identité olfactive *qui vous correspond* » + sous-titre + prix
-  « À partir de 65 € par mois » (repris de la maquette client). Les autres sections sont
+- **Hero** : H1 unique « Spécialiste de la diffusion de parfums pour les professionnels »
+  (mot-clé Ads conservé) + sous-titre + prix « À partir de 65 € par mois » (repris de la
+  maquette client). Les autres sections sont
   en `<h2>`. Pour les annonces Ads, le H1 peut être remplacé par `?title=Mon-titre`.
 - Soumission réussie → redirection vers `/merci` (page de confirmation, support du
   tag de conversion Google Ads). Le form a `action="/merci"` (fallback sans JS) et
