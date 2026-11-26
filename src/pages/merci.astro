@@ -1,11 +1,12 @@
 ---
+import { PHONE_DISPLAY, PHONE_HREF } from "../lib/site";
 import Layout from "../layouts/Layout.astro";
 ---
 
 <Layout
   title="Merci · Guilbert Parfums"
   description="Votre demande a bien été reçue. L'équipe Guilbert Parfums vous recontacte sous 24h."
-  noindex={false}
+  noindex
 >
   <main
     class="flex min-h-svh flex-col items-center justify-center bg-white px-6 py-20 text-center"
@@ -37,10 +38,10 @@ import Layout from "../layouts/Layout.astro";
     <p class="mt-8 text-[14px] text-[var(--color-graphite)]">
       Une urgence ? Appelez-nous au{" "}
       <a
-        href="tel:+33686537497"
+        href={PHONE_HREF}
         class="font-medium text-[var(--color-ink)] underline decoration-[var(--color-border)] decoration-1 underline-offset-[5px] transition-colors hover:decoration-[var(--color-ink)]"
       >
-        06 86 53 74 97
+        {PHONE_DISPLAY}
       </a>
     </p>
 

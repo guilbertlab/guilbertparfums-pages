@@ -1,0 +1,47 @@
+# Anciennes URL de guilbertparfums.com (site WordPress) vers le nouveau site.
+# Netlify ignore le slash final : /contact couvre aussi /contact/.
+
+# Pages
+/contact                        /#contact                     301
+/a-propos                       /                             301
+/professionnel                  /                             301
+/service                        /#offre                       301
+/faq                            /#faq                         301
+/our-team                       /                             301
+/politique-de-confidentialite   /politique-confidentialite/   301
+/conditions-generales-de-vente  /mentions-legales/            301
+
+# Blog
+/blog                           /                             301
+/blog/*                         /                             301
+/2020/*                         /                             301
+/author/*                       /                             301
+/category/*                     /                             301
+/tag/*                          /                             301
+/type/*                         /                             301
+
+# Boutique (plus de vente en ligne)
+/boutique                       /                             301
+/shop                           /                             301
+/shop/*                         /                             301
+/categorie-produit/*            /                             301
+/brands/*                       /                             301
+/brands-1                       /                             301
+/brands-2                       /                             301
+/panier                         /                             301
+/mon-compte                     /                             301
+/mon-compte/*                   /                             301
+/wishlist                       /                             301
+/featured                       /                             301
+/newest                         /                             301
+/popular                        /                             301
+/on-a-sale                      /                             301
+
+# Variantes d'accueil du thème
+/home-2                         /                             301
+/home-3                         /                             301
+/home-4                         /                             301
+/home-5                         /                             301
+/home-6                         /                             301
+/home-7                         /                             301
+/maintenance-mode               /                             301

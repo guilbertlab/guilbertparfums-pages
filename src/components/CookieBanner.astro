@@ -1,0 +1,166 @@
+---
+// Bandeau de consentement (Google Consent Mode v2).
+// Le consentement par défaut est posé dans Layout.astro, avant GTM ; ce composant
+// affiche le bandeau tant qu'aucun choix valide n'est enregistré, puis met à jour
+// le consentement. Tout élément [data-cookie-settings] rouvre le bandeau.
+---
+
+<div
+  data-cookie-banner
+  role="region"
+  aria-label="Gestion des cookies"
+  hidden
+  class="cookie-banner fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-[560px] border border-[var(--color-border)] bg-white p-5 text-[var(--color-ink)] shadow-lg md:inset-x-auto md:left-6 md:bottom-6 md:p-6"
+>
+  <p class="text-[14px] font-medium">Vos choix en matière de cookies</p>
+  <p class="mt-2 text-[13px] font-light leading-[1.55] text-[var(--color-ink-soft)]">
+    Nous utilisons des cookies pour mesurer l'audience du site et suivre nos
+    campagnes publicitaires. Vous pouvez les accepter, les refuser ou
+    personnaliser vos choix, et les modifier à tout moment.
+    <a
+      href="/mentions-legales/"
+      class="underline decoration-[var(--color-border)] underline-offset-[3px] hover:decoration-[var(--color-ink)]"
+      >En savoir plus</a
+    >
+  </p>
+
+  <div data-cookie-details hidden class="mt-4 space-y-3 border-t border-[var(--color-border)] pt-4">
+    <label class="flex items-start gap-3 text-[13px]">
+      <input type="checkbox" checked disabled class="mt-[3px]" />
+      <span>
+        <span class="font-medium">Nécessaires</span>
+        <span class="block font-light text-[var(--color-graphite)]">
+          Fonctionnement du site et de votre choix de cookies. Toujours actifs.
+        </span>
+      </span>
+    </label>
+    <label class="flex items-start gap-3 text-[13px]">
+      <input type="checkbox" data-cookie-analytics class="mt-[3px]" />
+      <span>
+        <span class="font-medium">Mesure d'audience</span>
+        <span class="block font-light text-[var(--color-graphite)]">
+          Statistiques de visite pour améliorer le site.
+        </span>
+      </span>
+    </label>
+    <label class="flex items-start gap-3 text-[13px]">
+      <input type="checkbox" data-cookie-ads class="mt-[3px]" />
+      <span>
+        <span class="font-medium">Publicité</span>
+        <span class="block font-light text-[var(--color-graphite)]">
+          Suivi des conversions de nos campagnes (Google Ads).
+        </span>
+      </span>
+    </label>
+  </div>
+
+  <div class="mt-5 flex flex-wrap items-center gap-2">
+    <button
+      type="button"
+      data-cookie-refuse
+      class="flex-1 border border-[var(--color-ink)] px-4 py-2.5 text-[12px] font-medium transition-colors hover:bg-[var(--color-ink)] hover:text-white"
+    >
+      Tout refuser
+    </button>
+    <button
+      type="button"
+      data-cookie-accept
+      class="flex-1 border border-[var(--color-ink)] bg-[var(--color-ink)] px-4 py-2.5 text-[12px] font-medium text-white transition-colors hover:bg-black"
+    >
+      Tout accepter
+    </button>
+    <button
+      type="button"
+      data-cookie-customize
+      class="w-full pt-1 text-[12px] text-[var(--color-graphite)] underline decoration-[var(--color-border)] underline-offset-[3px] hover:text-[var(--color-ink)]"
+    >
+      Personnaliser
+    </button>
+    <button
+      type="button"
+      data-cookie-save
+      hidden
+      class="w-full border border-[var(--color-ink)] px-4 py-2.5 text-[12px] font-medium transition-colors hover:bg-[var(--color-ink)] hover:text-white"
+    >
+      Enregistrer mes choix
+    </button>
+  </div>
+</div>
+
+<script>
+  type Consent = { v: 1; ts: number; analytics: boolean; ads: boolean };
+
+  const KEY = "gp-consent";
+  const MAX_AGE = 1000 * 60 * 60 * 24 * 182; // 6 mois (recommandation CNIL)
+
+  const banner = document.querySelector<HTMLElement>("[data-cookie-banner]");
+  const details = document.querySelector<HTMLElement>("[data-cookie-details]");
+  const analyticsBox = document.querySelector<HTMLInputElement>("[data-cookie-analytics]");
+  const adsBox = document.querySelector<HTMLInputElement>("[data-cookie-ads]");
+  const customizeBtn = document.querySelector<HTMLButtonElement>("[data-cookie-customize]");
+  const saveBtn = document.querySelector<HTMLButtonElement>("[data-cookie-save]");
+
+  const read = (): Consent | null => {
+    try {
+      const c = JSON.parse(localStorage.getItem(KEY) || "null");
+      return c && c.v === 1 && Date.now() - c.ts < MAX_AGE ? c : null;
+    } catch {
+      return null;
+    }
+  };
+
+  const openDetails = (open: boolean) => {
+    if (details) details.hidden = !open;
+    if (saveBtn) saveBtn.hidden = !open;
+    if (customizeBtn) customizeBtn.hidden = open;
+  };
+
+  const save = (analytics: boolean, ads: boolean) => {
+    const consent: Consent = { v: 1, ts: Date.now(), analytics, ads };
+    try {
+      localStorage.setItem(KEY, JSON.stringify(consent));
+    } catch {}
+    const w = window as unknown as {
+      gtag?: (...args: unknown[]) => void;
+      dataLayer?: unknown[];
+    };
+    w.gtag?.("consent", "update", {
+      analytics_storage: analytics ? "granted" : "denied",
+      ad_storage: ads ? "granted" : "denied",
+      ad_user_data: ads ? "granted" : "denied",
+      ad_personalization: ads ? "granted" : "denied",
+    });
+    w.dataLayer?.push({ event: "consent_update", analytics, ads });
+    if (banner) banner.hidden = true;
+  };
+
+  const show = (withDetails: boolean) => {
+    const c = read();
+    if (analyticsBox) analyticsBox.checked = c?.analytics ?? false;
+    if (adsBox) adsBox.checked = c?.ads ?? false;
+    openDetails(withDetails);
+    if (banner) banner.hidden = false;
+  };
+
+  if (banner) {
+    if (!read()) show(false);
+
+    banner
+      .querySelector("[data-cookie-accept]")
+      ?.addEventListener("click", () => save(true, true));
+    banner
+      .querySelector("[data-cookie-refuse]")
+      ?.addEventListener("click", () => save(false, false));
+    customizeBtn?.addEventListener("click", () => openDetails(true));
+    saveBtn?.addEventListener("click", () =>
+      save(!!analyticsBox?.checked, !!adsBox?.checked)
+    );
+
+    document.querySelectorAll("[data-cookie-settings]").forEach((el) =>
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        show(true);
+      })
+    );
+  }
+</script>

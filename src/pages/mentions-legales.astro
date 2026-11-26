@@ -1,0 +1,150 @@
+---
+import LegalLayout from "../layouts/LegalLayout.astro";
+import { EMAIL, SOCIAL } from "../lib/site";
+
+// Texte fourni par Guilbert Parfums. Date de mise à jour reprise telle quelle.
+const updated = "25 octobre 2025";
+---
+
+<LegalLayout
+  title="Mentions légales · Guilbert Parfums"
+  description="Mentions légales du site Guilbert Parfums : éditeur, données personnelles, cookies, durée de conservation et vos droits RGPD."
+>
+  <div class="border-b border-[var(--color-border)] pb-9">
+    <p class="eyebrow">Guilbert Parfums</p>
+    <h1
+      class="mt-5 font-display font-light leading-[1.05] tracking-[-0.015em] text-[clamp(2.4rem,6vw,3.4rem)] text-[var(--color-ink)]"
+    >
+      Mentions légales
+    </h1>
+    <p class="mt-5 text-[14px] text-[var(--color-graphite)]">
+      Dernière mise à jour&nbsp;: {updated}
+    </p>
+  </div>
+
+  <section>
+    <h2><span class="num">01</span>Identité du responsable de traitement</h2>
+    <p>
+      La propriété du site est attribuée à la société GUILBERT PARFUMS,
+      immatriculée sous le n°&nbsp;929817674, dont le siège social est situé
+      15 avenue Médéric, 93160 Noisy-le-Grand. Contact&nbsp;:
+      <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="num">02</span>Hébergeur</h2>
+    <p>
+      Le site est hébergé par Netlify, Inc., 101 2nd Street, San Francisco,
+      CA 94105, États-Unis ·
+      <a href="https://www.netlify.com" target="_blank" rel="noopener noreferrer"
+        >www.netlify.com</a
+      >.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="num">03</span>Point de contact RGPD</h2>
+    <p>
+      Pour toute question relative à la gestion de vos données personnelles,
+      vous pouvez écrire à <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. Aucun
+      délégué à la protection des données (DPO) n'a été désigné.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="num">04</span>Données collectées et finalités</h2>
+    <p>Nous collectons&nbsp;:</p>
+    <ul>
+      <li>
+        Votre nom, prénom et e-mail via notre formulaire de contact&nbsp;: pour
+        la prospection commerciale et la prise de rendez-vous.
+      </li>
+      <li>Les données liées aux prises de rendez-vous via Calendly.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">05</span>Cookies et traceurs</h2>
+    <p>
+      Un bandeau de gestion des cookies est actif sur le site, vous permettant
+      d'accepter, refuser ou personnaliser les cookies. Nous utilisons des
+      outils de mesure d'audience et de suivi comportemental. Vous pouvez
+      modifier vos préférences à tout moment.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="num">06</span>Durée de conservation</h2>
+    <p>
+      Les données des personnes non clientes sont conservées pendant une durée
+      maximale de 24 mois après le dernier échange. Les données des clients
+      peuvent être conservées plus longtemps dans un cadre légal ou
+      contractuel.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="num">07</span>Vos droits</h2>
+    <p>
+      Conformément au RGPD, vous disposez des droits suivants&nbsp;: accès,
+      rectification, effacement, opposition, portabilité et limitation du
+      traitement. Vous pouvez exercer ces droits par email à
+      <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. Réponse sous 30 jours maximum.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="num">08</span>Sécurité</h2>
+    <p>
+      Nous utilisons le protocole HTTPS et hébergeons nos données sur des
+      serveurs sécurisés. Des mesures sont prises pour limiter tout accès non
+      autorisé.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="num">09</span>Publics hors UE</h2>
+    <p>
+      Nous ne ciblons pas actuellement de publics situés hors de l'Union
+      européenne.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="num">10</span>Réseaux sociaux</h2>
+    <p>Nous sommes présents sur&nbsp;:</p>
+    <ul>
+      <li>
+        Instagram&nbsp;:
+        <a href={SOCIAL.instagram} target="_blank" rel="noopener noreferrer"
+          >instagram.com/guilbertparfums</a
+        >
+      </li>
+      <li>
+        LinkedIn&nbsp;:
+        <a href={SOCIAL.linkedin} target="_blank" rel="noopener noreferrer"
+          >linkedin.com/company/guilbert-parfums</a
+        >
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">11</span>Mises à jour</h2>
+    <p>
+      Cette politique peut être modifiée à tout moment. Dernière mise à
+      jour&nbsp;: {updated}.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="num">12</span>Réclamation</h2>
+    <p>
+      Vous pouvez contacter la CNIL pour toute plainte via
+      <a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer"
+        >www.cnil.fr</a
+      >.
+    </p>
+  </section>
+</LegalLayout>

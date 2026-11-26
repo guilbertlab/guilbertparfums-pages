@@ -1,0 +1,116 @@
+---
+// Page cible des QR codes imprimés : www.guilbertparfums.com/Hestia
+// (URL avec H majuscule, à ne pas renommer).
+import Layout from "../layouts/Layout.astro";
+import { HESTIA_URL } from "../lib/site";
+---
+
+<Layout
+  title="Hestia · Créez votre parfum · Guilbert Parfums"
+  description="L'identité olfactive qui vous correspond. Créez votre parfum avec Hestia, l'assistant Guilbert Parfums."
+  noindex
+>
+  <main
+    class="qr relative isolate flex min-h-[100svh] flex-col items-center justify-between overflow-hidden px-6 py-14 md:py-16"
+  >
+    <div
+      class="absolute inset-0 -z-10 flex items-center justify-center"
+      aria-hidden="true"
+    >
+      <div class="qr-frame relative aspect-video shrink-0">
+        <video
+          class="qr-media h-full w-full object-cover"
+          autoplay
+          muted
+          playsinline
+          preload="auto"
+        >
+          <source src="/videos/hestia-intro.mp4" type="video/mp4" />
+        </video>
+        <img
+          src="/videos/hestia-intro-fin.jpg"
+          alt=""
+          class="qr-still absolute inset-0 h-full w-full object-cover"
+        />
+      </div>
+    </div>
+
+    <h1
+      class="qr-title qr-fade relative z-10 w-full max-w-[340px] text-[15px] font-light uppercase leading-[1.35] tracking-[0.04em] text-[var(--color-ink-soft)] md:max-w-[400px] md:text-[18px]"
+    >
+      <span class="block">L'identité<sup>®</sup> olfactive</span>
+      <span class="block">qui vous correspond</span>
+    </h1>
+
+    <a
+      href={HESTIA_URL}
+      data-cta="hestia-qr"
+      class="qr-fade qr-fade-late relative z-10 inline-flex min-w-[240px] items-center justify-center bg-[#2a2a2a] px-10 py-4 text-[13px] font-normal uppercase tracking-[0.02em] text-white transition-colors duration-300 hover:bg-black md:min-w-[280px] md:py-5 md:text-[14px]"
+    >
+      Créer votre parfum
+    </a>
+  </main>
+</Layout>
+
+<style>
+  /* Gris du fond de la vidéo une fois décodée. */
+  .qr {
+    background-color: #ebebeb;
+  }
+
+  /* Vidéo 16:9 centrée, bords fondus : aucune démarcation avec le fond,
+     même si le navigateur restitue le gris un peu différemment. */
+  .qr-frame {
+    width: min(100vw, calc(100svh * 16 / 9));
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 50%, transparent 72%);
+    mask-image: radial-gradient(ellipse at center, #000 50%, transparent 72%);
+  }
+
+  /* En portrait, on agrandit : le logo n'occupe qu'un tiers de la largeur de la vidéo. */
+  @media (orientation: portrait) {
+    .qr-frame {
+      width: 190vw;
+    }
+  }
+
+  /* Chaque ligne du titre est justifiée sur toute la largeur, comme l'ancienne page. */
+  .qr-title span {
+    text-align: justify;
+    text-align-last: justify;
+  }
+
+  .qr-title sup {
+    font-size: 0.6em;
+    margin-left: 0.15em;
+  }
+
+  .qr-still {
+    display: none;
+  }
+
+  .qr-fade {
+    animation: qr-in 900ms ease-out both;
+  }
+  .qr-fade-late {
+    animation-delay: 600ms;
+  }
+
+  @keyframes qr-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .qr-media {
+      display: none;
+    }
+    .qr-still {
+      display: block;
+    }
+    .qr-fade {
+      animation: none;
+    }
+  }
+</style>

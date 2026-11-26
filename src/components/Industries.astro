@@ -51,41 +51,43 @@ const industries: Industry[] = [
   id="secteurs"
   data-industries
   aria-labelledby="industries-title"
-  class="relative scroll-mt-24 bg-[var(--color-ivory-50)] md:scroll-mt-28"
+  class="relative scroll-mt-24 bg-white md:scroll-mt-28"
 >
-  <div class="mx-auto max-w-[1480px] px-6 py-24 md:px-10 md:py-28 lg:py-32">
+  <div class="mx-auto max-w-[1480px] px-6 pt-6 pb-20 md:px-10 md:pt-10 md:pb-24">
     <h2
       id="industries-title"
       data-ind-reveal
       style="opacity:0;transform:translateY(20px);will-change:opacity,transform;"
-      class="font-display font-light leading-[1.1] tracking-[-0.015em] text-[clamp(2rem,4vw,3.25rem)] text-[var(--color-ink)]"
+      class="font-display font-light leading-[1.1] tracking-[-0.015em] text-[clamp(1.75rem,3.2vw,2.5rem)] text-[var(--color-ink)]"
     >
       Conçu pour votre secteur
     </h2>
     <p
       data-ind-reveal
       style="opacity:0;transform:translateY(18px);will-change:opacity,transform;"
-      class="mt-5 max-w-[60ch] text-[1rem] font-light leading-[1.6] text-[var(--color-ink-soft)] md:text-[1.0625rem]"
+      class="mt-4 max-w-[60ch] text-[1rem] font-light leading-[1.6] text-[var(--color-ink-soft)] md:text-[1.0625rem]"
     >
       Des diffuseurs qui s'adaptent à votre besoin et en fonction de votre
       environnement.
     </p>
 
     <ul
-      class="ind-scroll mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:mt-16 md:grid md:grid-cols-5 md:gap-5 md:overflow-visible md:pb-0"
+      data-ind-track
+      aria-label="Secteurs"
+      class="ind-scroll mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto md:mt-12 md:gap-5"
     >
       {industries.map((it) => (
         <li
           data-ind-card
           style="opacity:0;transform:translateY(24px);will-change:opacity,transform;"
-          class="w-[78%] shrink-0 snap-start sm:w-[44%] md:w-auto"
+          class="ind-card shrink-0 snap-start"
         >
           <div class="relative isolate overflow-hidden">
             <Image
               src={it.image}
               alt={it.alt}
               widths={[360, 540, 720]}
-              sizes="(max-width: 768px) 78vw, 20vw"
+              sizes="(max-width: 640px) 80vw, (max-width: 1024px) 45vw, 24vw"
               loading="lazy"
               decoding="async"
               class="aspect-[4/5] w-full object-cover"
@@ -97,12 +99,12 @@ const industries: Industry[] = [
             </div>
             <div class="absolute inset-x-0 bottom-0 p-5">
               <h3
-                class="font-display text-[1.0625rem] font-medium leading-tight text-white"
+                class="font-display text-[1.25rem] font-light leading-tight text-white md:text-[1.375rem]"
               >
                 {it.name}
               </h3>
               <p
-                class="mt-1.5 text-[0.8125rem] font-light leading-[1.45] text-white/75"
+                class="mt-1.5 text-[0.875rem] font-light leading-[1.45] text-white/80"
               >
                 {it.line}
               </p>
@@ -112,10 +114,41 @@ const industries: Industry[] = [
       ))}
     </ul>
 
+    <div data-ind-controls class="mt-6 flex items-center gap-6 md:mt-8">
+      <div class="relative h-px flex-1 bg-[var(--color-border)]" aria-hidden="true">
+        <span
+          data-ind-progress
+          class="absolute -top-px left-0 h-[3px] w-1/4 bg-[var(--color-ink)] transition-[left,width] duration-300"
+        ></span>
+      </div>
+      <div class="flex items-center gap-1">
+        <button
+          type="button"
+          data-ind-prev
+          aria-label="Secteur précédent"
+          class="ind-arrow inline-flex h-10 w-10 items-center justify-center text-[var(--color-ink)] transition-opacity"
+        >
+          <svg width="20" height="12" viewBox="0 0 16 10" fill="none" aria-hidden="true">
+            <path d="M16 5H2m0 0l4-4M2 5l4 4" stroke="currentColor" stroke-width="1.3"></path>
+          </svg>
+        </button>
+        <button
+          type="button"
+          data-ind-next
+          aria-label="Secteur suivant"
+          class="ind-arrow inline-flex h-10 w-10 items-center justify-center text-[var(--color-ink)] transition-opacity"
+        >
+          <svg width="20" height="12" viewBox="0 0 16 10" fill="none" aria-hidden="true">
+            <path d="M0 5h14m0 0L10 1m4 4l-4 4" stroke="currentColor" stroke-width="1.3"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
     <p
       data-ind-reveal
       style="opacity:0;transform:translateY(18px);will-change:opacity,transform;"
-      class="mt-10 max-w-[60ch] text-[0.9375rem] font-light leading-[1.6] text-[var(--color-graphite)] md:mt-12 md:text-[1rem]"
+      class="mt-8 max-w-[60ch] text-[0.9375rem] font-light leading-[1.6] text-[var(--color-graphite)] md:text-[1rem]"
     >
       Cette liste n'est pas exhaustive. Quel que soit votre secteur, nous
       adaptons la création du parfum et la diffusion à votre lieu : parlons du
@@ -127,9 +160,36 @@ const industries: Industry[] = [
 <style>
   .ind-scroll {
     scrollbar-width: none;
+    scroll-behavior: smooth;
   }
   .ind-scroll::-webkit-scrollbar {
     display: none;
+  }
+
+  /* Cartes visibles : ~1,25 sur mobile, ~2,2 sur tablette, ~4,3 sur desktop */
+  .ind-card {
+    width: 80%;
+  }
+  @media (min-width: 640px) {
+    .ind-card {
+      width: 45%;
+    }
+  }
+  @media (min-width: 1024px) {
+    .ind-card {
+      width: calc((100% - 4 * 1.25rem) / 4.3);
+    }
+  }
+
+  .ind-arrow:disabled {
+    opacity: 0.25;
+    cursor: default;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ind-scroll {
+      scroll-behavior: auto;
+    }
   }
 </style>
 
@@ -137,6 +197,38 @@ const industries: Industry[] = [
   import { gsap } from "gsap";
   import { ScrollTrigger } from "gsap/ScrollTrigger";
   gsap.registerPlugin(ScrollTrigger);
+
+  // Carrousel : flèches + barre de progression branchées sur le scroll natif.
+  const track = document.querySelector<HTMLElement>("[data-ind-track]");
+  const prev = document.querySelector<HTMLButtonElement>("[data-ind-prev]");
+  const next = document.querySelector<HTMLButtonElement>("[data-ind-next]");
+  const progress = document.querySelector<HTMLElement>("[data-ind-progress]");
+  const controls = document.querySelector<HTMLElement>("[data-ind-controls]");
+
+  if (track && prev && next && progress && controls) {
+    const step = () => {
+      const card = track.querySelector<HTMLElement>("[data-ind-card]");
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      return card ? card.offsetWidth + gap : track.clientWidth;
+    };
+
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      controls.hidden = max <= 1;
+      const visible = track.clientWidth / track.scrollWidth;
+      const ratio = max > 0 ? track.scrollLeft / max : 0;
+      progress.style.width = `${visible * 100}%`;
+      progress.style.left = `${ratio * (1 - visible) * 100}%`;
+      prev.disabled = track.scrollLeft <= 1;
+      next.disabled = track.scrollLeft >= max - 1;
+    };
+
+    prev.addEventListener("click", () => track.scrollBy({ left: -step() }));
+    next.addEventListener("click", () => track.scrollBy({ left: step() }));
+    track.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update, { passive: true });
+    update();
+  }
 
   const reduceMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
@@ -158,7 +250,7 @@ const industries: Industry[] = [
       ease: "power3.out",
       scrollTrigger: {
         trigger: "[data-industries]",
-        start: "top 80%",
+        start: "top 85%",
         once: true,
       },
     });
@@ -170,8 +262,8 @@ const industries: Industry[] = [
       stagger: 0.1,
       ease: "power3.out",
       scrollTrigger: {
-        trigger: "[data-ind-card]",
-        start: "top 85%",
+        trigger: "[data-ind-track]",
+        start: "top 90%",
         once: true,
       },
     });

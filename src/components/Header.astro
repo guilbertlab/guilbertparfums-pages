@@ -1,4 +1,6 @@
 ---
+import { EMAIL, HESTIA_URL, PHONE_DISPLAY, PHONE_HREF } from "../lib/site";
+
 interface Props {
   variant?: "over-hero-light" | "over-hero-dark" | "solid";
 }
@@ -20,9 +22,27 @@ const hoverBg = isDark
   class={`site-header fixed inset-x-0 top-0 z-50 ${tone}`}
 >
   <div
-    class="header-inner mx-auto flex max-w-[1480px] items-center justify-between px-6 py-5 md:px-10 md:py-7"
+    class="header-inner mx-auto grid max-w-[1480px] grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 px-4 py-4 md:gap-3 md:px-10 md:py-6"
   >
-    <a href="/" class="block" aria-label="Guilbert Parfums">
+    <div class="flex items-center gap-2 justify-self-start md:gap-3">
+      <a
+        href="#contact"
+        class="inline-flex items-center whitespace-nowrap bg-[var(--color-ink)] px-4 py-2.5 text-[11px] font-medium tracking-[0.01em] text-white transition-colors duration-300 hover:bg-black md:px-5"
+      >
+        Devis gratuit
+      </a>
+      <a
+        href={HESTIA_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-cta="hestia-header"
+        class={`hidden items-center whitespace-nowrap border ${borderTone} px-5 py-2.5 text-[11px] font-medium tracking-[0.01em] transition-colors duration-300 md:inline-flex ${hoverBg}`}
+      >
+        Je crée mon parfum
+      </a>
+    </div>
+
+    <a href="/" class="block justify-self-center" aria-label="Guilbert Parfums">
       <img
         src={logo}
         alt="Guilbert Parfums"
@@ -32,10 +52,30 @@ const hoverBg = isDark
       />
     </a>
 
-    <div class="flex items-center gap-2 md:gap-3">
+    <div class="flex items-center gap-2 justify-self-end md:gap-3">
       <a
-        href="tel:+33686537497"
-        aria-label="Appeler Guilbert Parfums"
+        href={`mailto:${EMAIL}`}
+        aria-label="Écrire à Guilbert Parfums"
+        class={`inline-flex items-center justify-center border ${borderTone} p-2.5 transition-colors duration-300 ${hoverBg}`}
+      >
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="3" y="5" width="18" height="14"></rect>
+          <path d="m3 7 9 6 9-6"></path>
+        </svg>
+      </a>
+      <a
+        href={PHONE_HREF}
+        aria-label={`Appeler Guilbert Parfums au ${PHONE_DISPLAY}`}
         class={`inline-flex items-center justify-center border ${borderTone} p-2.5 transition-colors duration-300 ${hoverBg}`}
       >
         <svg
@@ -54,19 +94,14 @@ const hoverBg = isDark
           ></path>
         </svg>
       </a>
-      <a
-        href="#contact"
-        class="inline-flex items-center bg-[var(--color-ink)] px-5 py-2.5 text-[11px] font-medium tracking-[0.01em] text-white transition-colors duration-300 hover:bg-black"
-      >
-        Devis gratuit
-      </a>
     </div>
   </div>
 </header>
 
 <style>
+  /* Fond blanc dès le haut de page : le logo centré passerait sinon sur la photo du hero. */
   .site-header {
-    background-color: transparent;
+    background-color: #ffffff;
     border-bottom: 1px solid transparent;
     transition:
       background-color 400ms ease,

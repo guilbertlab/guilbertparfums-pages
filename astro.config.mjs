@@ -3,7 +3,7 @@ import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
-  site: "https://landing.guilbertparfums.com",
+  site: "https://www.guilbertparfums.com",
   image: {
     responsiveStyles: true,
   },

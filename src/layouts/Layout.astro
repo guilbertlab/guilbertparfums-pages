@@ -1,5 +1,7 @@
 ---
 import "../styles/global.css";
+import CookieBanner from "../components/CookieBanner.astro";
+import { EMAIL, PHONE_HREF, SITE_URL, SOCIAL } from "../lib/site";
 
 interface Props {
   title?: string;
@@ -10,10 +12,27 @@ interface Props {
 const {
   title = "Guilbert Parfums - Diffusion de parfums pour professionnels",
   description = "Maison française de parfums d'ambiance fabriqués en France, à Grasse, berceau historique de la parfumerie. Signature olfactive sur-mesure, diffuseurs connectés, partout en France. Audit olfactif offert, sans engagement.",
-  noindex = true,
+  noindex = false,
 } = Astro.props;
 
 const ogImage = new URL("/og-image.jpg", Astro.site).href;
+
+// Netlify sert les pages avec un slash final (301 sinon) : la canonique suit.
+const path = Astro.url.pathname.endsWith("/")
+  ? Astro.url.pathname
+  : `${Astro.url.pathname}/`;
+const canonical = new URL(path, Astro.site).href;
+
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Guilbert Parfums",
+  url: `${SITE_URL}/`,
+  logo: `${SITE_URL}/logo/logo-guilbert.png`,
+  email: EMAIL,
+  telephone: PHONE_HREF.replace("tel:", ""),
+  sameAs: [SOCIAL.instagram, SOCIAL.linkedin],
+};
 ---
 
 <!doctype html>
@@ -21,6 +40,29 @@ const ogImage = new URL("/og-image.jpg", Astro.site).href;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Consent Mode v2 : refus par défaut tant que le visiteur n'a pas choisi
+         (choix lu depuis le bandeau, valable 6 mois). Doit précéder GTM. -->
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      (function () {
+        var c = null;
+        try { c = JSON.parse(localStorage.getItem("gp-consent")); } catch (e) {}
+        var ok = c && c.v === 1 && Date.now() - c.ts < 15724800000;
+        var a = ok && c.analytics ? "granted" : "denied";
+        var m = ok && c.ads ? "granted" : "denied";
+        gtag("consent", "default", {
+          analytics_storage: a,
+          ad_storage: m,
+          ad_user_data: m,
+          ad_personalization: m,
+          functionality_storage: "granted",
+          security_storage: "granted",
+        });
+        gtag("set", "ads_data_redaction", true);
+      })();
+    </script>
 
     <!-- Google Tag Manager -->
     <script is:inline>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -36,8 +78,11 @@ const ogImage = new URL("/og-image.jpg", Astro.site).href;
 
     <title>{title}</title>
     <meta name="description" content={description} />
+    {!noindex && <link rel="canonical" href={canonical} />}
 
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Guilbert Parfums" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:locale" content="fr_FR" />
@@ -52,6 +97,8 @@ const ogImage = new URL("/og-image.jpg", Astro.site).href;
     <meta name="twitter:image" content={ogImage} />
 
     <link rel="icon" type="image/svg+xml" href="/logo/monogram-noir.svg" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(organization)} />
 
     <link
       rel="preload"
@@ -83,5 +130,6 @@ const ogImage = new URL("/og-image.jpg", Astro.site).href;
     <!-- End Google Tag Manager (noscript) -->
 
     <slot />
+    <CookieBanner />
   </body>
 </html>
